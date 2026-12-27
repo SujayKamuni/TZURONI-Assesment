@@ -1,0 +1,17 @@
+To: gilad@crowdwisdomtrading.com
+Subject: AI agent developer assessment – HKEX and KRX sentiment price prediction
+
+Hi Gilad,
+
+I’m sharing Market Lens, my Python project for predicting next-session closing prices for five Hong Kong and five South Korean stocks.
+
+Please extract Market-Lens-review.zip and open reports/market_report.html. You can sort the stocks, inspect Kia’s price forecast and see how social posts and news change each estimate. START_HERE.md includes the setup and offline replay instructions. The two-page results brief is in output/pdf.
+
+The historical study found that adding sentiment improved directional accuracy on the reconstructed sample, while average price error rose slightly. I recorded ten forward comparisons before the 28 December open to test whether that effect holds on newly observed data. Those outcomes were pending when I prepared this snapshot.
+
+The ZIP contains the Python source, pinned dependencies and tests. I used Apify Web Scraper (moJRLRc85AitArpNN) for public pages, the Naver stock discussion scraper (xXFbG2oX6UpaPtcTC) for Korean boards, and Exa for news. ASSESSMENT.md also lists a LIHKG search pilot that returned no scored data.
+
+The report and study replay work without API tokens. For live collection, you can configure your own Apify and Exa keys using the blank .env.example.
+
+Best regards,
+Sujay

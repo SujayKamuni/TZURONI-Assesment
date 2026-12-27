@@ -1,0 +1,25 @@
+language,expected,text
+English,positive,Tencent delivered record profit and raised its dividend. Great news for shareholders!
+English,negative,The company warned of heavy losses and cut its outlook. I am selling.
+English,neutral,The board meeting is scheduled for Thursday.
+English,positive,Orders are booming and the shares look undervalued. I am buying more.
+English,negative,Revenue plunged and the stock crashed after disastrous results.
+English,neutral,The company will publish its annual report next month.
+Korean,positive,삼성전자 실적이 기대 이상으로 좋네요. 더 사야겠어요!
+Korean,negative,적자가 커지고 주가도 폭락했어요. 정말 실망입니다.
+Korean,neutral,회사는 다음 주에 분기 실적을 발표할 예정입니다.
+Korean,positive,영업이익이 사상 최고치를 기록했습니다. 앞으로도 상승이 기대됩니다.
+Korean,negative,수요가 급감해서 전망이 어둡습니다. 전량 매도합니다.
+Korean,neutral,정기 주주총회는 3월 20일에 열립니다.
+Chinese,positive,公司利润大幅增长，前景非常好，我准备加仓。
+Chinese,negative,盈利暴跌，股价持续下跌，太让人失望了。
+Chinese,neutral,公司将于下周公布季度业绩。
+Chinese,positive,訂單創歷史新高，盈利超出預期，值得買入！
+Chinese,negative,公司虧損慘重，前景悲觀，我已經賣掉了。
+Chinese,neutral,董事會會議將於星期五舉行。
+Cantonese,positive,騰訊今次份業績真係靚，睇好佢再升！
+Cantonese,negative,隻股跌到咁慘，蝕到入肉，真係好失望。
+Cantonese,neutral,間公司下個禮拜出業績。
+Cantonese,positive,盈利升咗好多，好抵買，我會再入貨！
+Cantonese,negative,業績差到爆，仲要減派息，走貨算啦。
+Cantonese,neutral,今日收市之後會開董事會。

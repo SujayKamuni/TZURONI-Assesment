@@ -1,0 +1,11 @@
+exchange,code,price_symbol,name,keywords
+HKEX,00700,0700.HK,Tencent Holdings,Tencent|騰訊|腾讯|騰訊控股
+HKEX,09988,9988.HK,Alibaba Group,Alibaba|阿里巴巴|阿里
+HKEX,01810,1810.HK,Xiaomi Corporation,Xiaomi|小米集團|小米集团
+HKEX,03690,3690.HK,Meituan,Meituan|美團|美团
+HKEX,00005,0005.HK,HSBC Holdings,HSBC|滙豐|匯豐|汇丰
+KRX,005930,005930.KS,Samsung Electronics,Samsung Electronics|삼성전자|삼전
+KRX,000660,000660.KS,SK hynix,SK hynix|SK하이닉스|하이닉스
+KRX,005380,005380.KS,Hyundai Motor,Hyundai Motor|현대자동차|현대차
+KRX,000270,000270.KS,Kia,Kia|기아|기아차
+KRX,035420,035420.KS,NAVER,NAVER|네이버

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Market Lens · HKEX and KRX</title>
+<style>
+:root{--ink:#132e35;--quiet:#52696e;--line:#dce5e3;--green:#007761;--red:#b44531;--gold:#a96718;--soft:#f3f6f4}
+*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font:14px/1.48 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102f36;color:white}.bar,main{max-width:1360px;margin:auto;padding:0 4%}.bar,.flex,.tools,.brand,.switch,nav{display:flex;align-items:center;gap:12px}.bar{min-height:64px;justify-content:space-between}.brand{font-size:20px;font-weight:650;letter-spacing:-.6px}.stamp{font-size:12px;color:#d4e2de}.eyebrow,th,summary{font-size:11px;letter-spacing:1.15px;font-weight:650;text-transform:uppercase}.eyebrow{color:var(--green)}.flex{justify-content:space-between;flex-wrap:wrap}main{padding-top:26px;padding-bottom:36px}h1,h2,h3,p{margin:0}h1{font-size:31px;letter-spacing:-1.2px;line-height:1.25}h2{font-size:19px;letter-spacing:-.4px}h3{font-size:15px}p,.sub,small{color:var(--quiet);font-size:13px}.sub{margin-top:5px}button,select{color:inherit;border:1px solid var(--line);background:white;border-radius:7px;padding:9px 14px;font:inherit;font-weight:550;cursor:pointer}button:hover,select:hover{border-color:#78928d}.switch{gap:4px;padding:3px;background:#e3eae7;border-radius:10px}.switch button{border:0;background:none;min-width:86px}.switch .on{color:white;background:#17464b;box-shadow:0 2px 4px #10333721}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin:18px 0}.panel,.stats{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 18px;padding:16px 0}.stats div{padding:0 22px;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats b{display:block;font-size:26px;letter-spacing:-.8px}.stats span{color:var(--quiet);font-size:12px}.pad{padding:18px 22px}.tools{gap:7px;flex-wrap:wrap;font-size:12px}.tools button{padding:8px 11px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap;text-align:right}th{font-size:10px;color:var(--quiet);background:#f8faf9;border-top:1px solid var(--line)}th,td{border-bottom:1px solid #e7ecea;padding:12px 13px}th:first-child,td:first-child{text-align:left;padding-left:22px}th:last-child,td:last-child{padding-right:22px}td small{font-size:11px}td button{padding:0;border:none;background:none;text-align:left;font-weight:650;line-height:1.45}td button:hover{text-decoration:underline}tr.selected{background:#eaf6f1;box-shadow:inset 3px 0 var(--green)}#list tr:hover{background:#f0f7f5;cursor:pointer}td strong{font-size:14px}.track{width:55px;display:inline-block;vertical-align:middle;margin-right:8px;background:#dfe9e6;border-radius:2px;height:5px;overflow:hidden}.track i{height:100%;display:block;background:#2e9485}.pos{color:var(--green)}.neg{color:var(--red)}.num{font-weight:650}.tag{background:#f0f2f3;padding:4px 8px;border-radius:5px;font-size:12px;color:#485d66}.note{padding:12px 22px;font-size:12px;color:var(--quiet)}.detail{margin-top:26px}.key{font-size:12px;color:var(--quiet);display:flex;align-items:center;gap:7px}.key i{display:inline-block;width:18px;height:3px;border-radius:2px}svg.plot{display:block;width:100%;margin:12px 0 6px}svg text{fill:var(--quiet);font:11px 'Segoe UI',sans-serif}.data{font-size:13px}.data b{font-weight:650}.rule{border-top:1px solid var(--line);margin:16px 0}.meta{margin-top:12px;font-size:12px}.small{font-size:12px}.mini{width:100%;border-radius:3px;background:#d9e3df;height:5px;position:relative;margin:14px 0 8px}.mini i{position:absolute;top:-4px;width:12px;height:12px;border-radius:10px;background:#15474a;border:2px solid white;box-shadow:0 0 0 1px #31857f}.call{padding:13px 15px;border-radius:8px;background:#faf5e9;color:#725422;font-size:13px;margin-top:14px}.call b{display:block;margin-bottom:3px}details{margin-top:16px}summary{cursor:pointer;color:var(--green);padding:2px 0}details p{max-width:95ch;margin-top:10px}footer{padding:18px 0;color:var(--quiet);font-size:12px}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;row-gap:12px}.stats div:nth-child(2){border:0}.stamp{max-width:50%;text-align:right}.pad{padding:16px}.stats div{padding:0 15px}}
+@media(max-width:600px){.stats b{font-size:22px}.bar{min-height:72px}.brand{font-size:16px}.stamp{font-size:11px}h1{font-size:26px}th,td{padding:10px}.stats small{font-size:11px}.panel{border-radius:10px}.tools{margin-top:5px}th:first-child,td:first-child{padding-left:12px}}
+@media print{.tools,.switch{display:none}.panel,.stats{break-inside:avoid}.scroll{overflow:visible}th,td{padding:5px;font-size:10px}.track{display:none}body{background:white}main{padding:8px}.bar{background:#102f36;print-color-adjust:exact}}
+#evidence{margin:18px 0;scroll-margin-top:16px}#evidence select{max-width:100%}#evidence .tools{max-width:100%;flex-wrap:wrap}
+</style></head><body>
+<header><div class="bar"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#b7ead3"/><path d="M7 21l6-8 5 4 7-9M19 8h6v6" stroke="#13393d" stroke-width="2.3" stroke-linejoin="round" fill="none"/></svg>Market Lens</div><div class="stamp" id="stamp"></div></div></header>
+<main><div class="flex"><div><div class="eyebrow">Equities &nbsp;/&nbsp; Social sentiment</div><h1 id="title"></h1><p class="sub" id="subtitle"></p></div>
+<nav class="switch" aria-label="Exchange"><button id="HKEX" onclick="changeMarket('HKEX')">HKEX</button><button id="KRX" onclick="changeMarket('KRX')">KRX</button></nav></div>
+<section class="panel pad" id="prediction"></section><div class="stats" id="stats"></div>
+<section class="panel"><div class="flex pad"><h2>Stock ranking</h2><div class="tools"><label for="sort">Sort by</label><select id="sort" onchange="render()"><option value="mentions">Social mentions</option><option value="tone">Sentiment</option><option value="forecast_return">Direction</option><option value="code">Ticker</option></select><button id="order" onclick="asc=!asc;render()">↓ High first</button></div></div>
+<div class="scroll"><table><thead><tr><th>Company / ticker</th><th>Last close</th><th>Predicted close*</th><th>Mentions</th><th>Sentiment</th><th>Direction</th><th>Support</th><th>Resistance</th><th>Position</th></tr></thead><tbody id="list"></tbody></table></div>
+<div class="note" id="caption"></div></section>
+<section class="panel pad" id="comparison" hidden></section>
+<div class="flex detail"><h2 id="focus"></h2><div class="key" id="clock"></div></div>
+<div class="grid"><section class="panel pad"><div class="flex"><h3>Closing price · final test</h3><div class="key"><i style="background:#0d7568"></i> Actual <i style="background:#ac7026"></i> Close-time Ridge <i style="background:#5754ac"></i> Pre-open</div></div>
+<div id="chart"></div><div id="score"></div></section>
+<section class="panel pad" id="forecast"></section></div>
+<div class="grid"><section class="panel"><div class="pad"><h3>Source coverage</h3><p class="sub">Counts show eligible matches in the sample. Blank scores mean no eligible text.</p></div>
+<div class="scroll"><table><thead><tr><th>Source</th><th>Items</th><th>Days</th><th>Tone</th><th>Likes¹</th><th>Views¹</th></tr></thead><tbody id="sources"></tbody></table></div><div class="note">¹ Items with a reported count. Telegram views may be rounded. Channel subscribers and forwarded posts are separate from personal followers and repost counts.</div><div id="outside" class="note"></div></section>
+<section class="panel pad"><div class="flex"><h3>Publication timeline</h3><div class="key"><i style="background:#0d7568"></i> Social <i style="background:#ac7026"></i> News</div></div><div id="tone"></div><p class="small">Trailing 24-hour intervals by publication time. Gaps indicate missing samples. These points are descriptive and excluded from historical predictions.</p></section></div>
+<section class="panel" id="evidence" hidden>
+<div class="flex pad"><div><div class="eyebrow">Forecast validation</div><h2>Does sentiment help?</h2></div>
+<div class="tools"><label for="subset">Compare</label><select id="subset" onchange="evidence()">
+<option value="one_or_more">All stocks · social + news</option>
+<option value="stock">Selected company</option>
+<option value="fresh_us">Fresh US session</option>
+<option value="two_or_more">Two social platforms + news</option>
+<option value="matched_normal">Delay test · original timing</option>
+<option value="matched_plus_24h">Delay test · 24 hours later</option>
+<option value="rolling_fit">Learned adjustment</option>
+<option value="observed">Forward test · issued forecasts</option></select></div></div>
+<div id="registered" class="note"></div>
+<div id="ablation"></div>
+<div id="decision" class="note"></div></section>
+<details class="panel pad"><summary>How to read this report</summary><p>Mentions count deduplicated posts with explicit ticker, cashtag or company matches. We average tone within each social source, average the available source scores, then give social and Exa news equal weight. The score runs from −1 to +1. Sample counts are lower bounds. Source access, pagination and ambiguous language limit coverage.</p>
+<p>The pre-open model uses US trading information available before the next local open. For Kia, it uses US-traded Toyota and Honda shares alongside the Korea fund. The alternative for Hyundai remains a separate experiment. All figures are historical replays on previously inspected dates. Its historical line excludes sentiment. The combined estimate uses that price return plus a provisional adjustment of 0.25 × trailing 20-session volatility × sentiment. Forecasts are frozen at issue time. Newer text can change the displayed sample without changing the archived estimate. When no research estimate is available, the table labels the original price-only model. No research forecast is used to authorize a position.</p>
+<p>The final 60 sessions follow three 60-session validation blocks per exchange. The price model and scaler are refitted daily with known outcomes. Mean absolute error (MAE) uses local currency. No change carries the closing price forward. The test was rerun after correcting five KRX volume bars, so a fresh test period is still needed. We resample blocks of five trading dates 2,000 times and keep all stocks on each date together. The middle 95% describes variation within this historical sample. It cannot predict future accuracy.</p></details>
+<footer>Local research snapshot · No trades executed · Times in UTC unless otherwise indicated</footer></main>
+<script>
+const db=__DATA__, el=id=>document.getElementById(id), show=(id,s)=>el(id).innerHTML=s;
+let exchange='KRX',asc=false,pick='000270';
+const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(x,k=exchange==='HKEX'?2:0)=>x==null?'—':Number(x).toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
+const signed=(x,n=2)=>x==null?'—':(x>0?'+':'')+num(x,n);
+const sign=x=>x>0?'pos':x<0?'neg':'';
+const dt=x=>new Date(x).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+const time=x=>x?new Date(x).toISOString().slice(0,16).replace('T',' ')+' UTC':'—';
+function changeMarket(m){exchange=m;pick=m==='KRX'?'000270':null;render()}
+function render(){
+const key=el('sort').value;
+const a=db.stocks.filter(r=>r.exchange===exchange).sort((x,y)=>(
+ (x[key]==null)-(y[key]==null)||((x[key]>y[key])-(x[key]<y[key]))*(asc?1:-1)||x.code.localeCompare(y.code)));
+const r=a.find(t=>t.code===pick)||a[0];pick=r.code;
+for(const m of ['HKEX','KRX']){el(m).className=m===exchange?'on':'';el(m).setAttribute('aria-pressed',m===exchange)}
+el('order').textContent=asc?'↑ Low first':'↓ High first';
+el('title').textContent=exchange==='HKEX'?'Hong Kong equities':'South Korean equities';
+el('subtitle').textContent=exchange+'  /  '+r.currency+'   ·   Close '+dt(r.session)+'   →   Next session '+dt(r.target_session);
+el('stamp').textContent='10-day sample   /   '+time(r.window_end_utc);
+const sum=k=>a.reduce((s,t)=>s+(t[k]||0),0),max=Math.max(1,...a.map(t=>t.mentions));
+const card=(label,n,detail)=>'<div><span>'+label+'</span><b>'+n+'</b><small>'+detail+'</small></div>';
+show('prediction','<h2>'+esc(r.name)+' ('+esc(r.code)+') · Price prediction</h2><div class="stats">'+card('Last close',num(r.reference_close)+' '+esc(r.currency),dt(r.session))+card('Predicted close',num(r.forecast_close)+' '+esc(r.currency),dt(r.target_session))+card('Expected change',r.forecast_return==null?'—':signed(100*r.forecast_return)+'%',esc(r.model))+card('Position',Date.now()>=Date.parse(r.target_close_utc)?'Withheld':esc(r.position),'Trade eligibility')+'</div><p class="sub">Experimental forecast. Select a company in the ranking to change this view. '+(db.comparisons.length?'<a style="color:#007761" href="#evidence">See the sentiment test ↓</a>':'')+'</p>');
+show('stats',card('Social mentions',sum('mentions'),'Explicit stock matches')+card('News matches',sum('articles'),'Articles by ticker')+card('2+ social sources',a.filter(t=>t.sources>=2).length+' / '+a.length,'Stocks with two or more')+card('Forecast direction',a.filter(t=>t.direction==='Up').length+' up · '+a.filter(t=>t.direction==='Down').length+' down','Next-session estimates'));
+show('list',a.map(t=>'<tr class="'+(t.code===pick?'selected':'')+'" onclick="choose(this)" data-code="'+esc(t.code)+'"><td><button>'+esc(t.name)+'<br><small>'+esc(t.code)+'</small></button></td><td>'+num(t.reference_close)+'</td><td><strong>'+num(t.forecast_close)+'</strong><br><small>'+esc(t.model)+'</small></td><td><span class="track"><i style="width:'+100*t.mentions/max+'%"></i></span>'+t.mentions+'</td><td class="num '+sign(t.tone)+'">'+signed(t.tone,3)+'</td><td class="num '+sign(t.forecast_return)+'">'+(t.forecast_return==null?'—':esc(t.direction)+' '+signed(100*t.forecast_return)+'%')+'</td><td>'+num(t.support_20)+'</td><td>'+num(t.resistance_20)+'</td><td><span class="tag">'+esc(Date.now()>=Date.parse(t.target_close_utc)?'Withheld':t.position)+'</span></td></tr>').join(''));
+el('caption').textContent='* Sentiment adjustments are experimental. Partial samples only. Select a stock to inspect its sources, forecast and historical errors.';
+const summary=db.summary.find(t=>t.exchange===exchange && t.period==='test' && t.last_target===r.session);
+el('comparison').hidden=!summary;
+if(summary) {
+ const s=summary;
+ show('comparison','<div class="flex"><h3>'+esc(exchange)+' · Historical direction accuracy</h3><span class="key">'+s.predictions+' forecasts · '+dt(s.first_target)+' – '+dt(s.last_target)+'</span></div>'+
+ '<p><strong>'+num(s.preopen_direction_pct,1)+'% pre-open</strong> &nbsp; · &nbsp; '+num(s.original_direction_pct,1)+'% at the previous close &nbsp; · &nbsp; 95% resampling range for pre-open accuracy '+num(s.direction_pct_low,1)+'% to '+num(s.direction_pct_high,1)+'%</p>'+
+ '<p class="sub">Mean absolute return error was '+num(s.preopen_mae_bps,1)+' basis points before the open and '+num(s.no_change_mae_bps,1)+' for no change. The pre-open model uses later US data. Both historical models exclude sentiment.</p>')
+}
+el('focus').textContent=r.name+'   /   '+r.code;el('clock').textContent='Reference close   '+time(r.close_utc);
+detailsFor(r);evidence()
+}
+function evidence(){
+ el('evidence').hidden=!db.comparisons.length;
+ if(!db.comparisons.length)return;
+ const menu=el('subset').value||'one_or_more', live=menu==='observed';
+ const group=live?db.observed:menu==='stock'?db.perStock.filter(t=>t.code===pick):db.comparisons.filter(t=>t.sample===menu);
+ const current=db.stocks.find(t=>t.code===pick);
+ const cases=db.trials,done=cases.filter(t=>t.status==='observed').length;
+ const pair=cases.find(t=>t.code===pick&&t.target_session===current.target_session);
+ const models=db.models.filter(t=>t.window==='2026 common'&&t.code==='All');
+ const labels={market:'Market only',social:'Market + social',news:'Market + news',combined:'Market + both',text_only:'Sentiment alone',learned:'Fitted adjustment',weighted:'Engagement weighted'};
+ const m=group.find(t=>t.model==='market'),c=group.find(t=>t.model==='combined');
+ show('registered','<b>Forward test · '+done+' of '+cases.length+' outcomes observed</b>'+(pair?' &nbsp; / &nbsp; '+esc(current.name)+' · '+dt(pair.target_session)+' · Market only '+num(pair.market_close)+' → with sentiment '+num(pair.combined_close)+' '+esc(current.currency)+' ('+esc(pair.status)+')':''));
+ let out='';
+ if(m&&m.n){
+   out='<div class="note"><b>'+(live?'Observed outcomes':(menu==='stock'?esc(current.name)+' · ':'')+'Historical reconstruction')+'</b> · '+m.n+' forecasts on '+m.dates+' dates · '+dt(m.first)+' – '+dt(m.last)+'</div>';
+   out+='<div class="scroll"><table><thead><tr><th>Forecast</th><th>Correct</th><th>Direction</th><th>Change (pp)</th><th>MAE (bp)</th><th>Error reduction (bp)</th></tr></thead><tbody>';
+   for(const v of group){
+     out+='<tr'+(v.model==='combined'?' style="background:#ecf6f1"':'')+'><td>'+esc(labels[v.model])+'</td><td>'+v.hits+' / '+v.n+'</td><td>'+num(v.direction_pct,2)+'%</td><td>'+signed(v.direction_gain_pp)+'</td><td>'+num(v.mae_bps,2)+'</td><td>'+signed(v.gain_bps)+'</td></tr>';
+   }
+   out+='</tbody></table></div><div class="note">Lower mean absolute error (MAE) is better. One basis point (bp) equals 0.01% of the last close. Changes use market only as the reference. '+(c&&c.gain_bps_low!=null?'The 95% interval for error reduction with both inputs is '+signed(c.gain_bps_low)+' to '+signed(c.gain_bps_high)+' bp.':'Too few dates for an interval.')+'</div>';
+ }else out='<div class="pad">No matched outcomes to score yet.</div>';
+ show('ablation',out);
+ const old=models.find(t=>t.model==='preopen_return'),next=models.find(t=>t.model==='selected');
+ show('decision',(live?'Only outcomes for forecasts recorded before the cut-off count.':'Historical text was collected later. Assumed delays of one hour for social posts and 36 hours for news cannot establish live availability. Half of the 14 extra correct directions in the full sample came from one date without fresh US data.')+(old&&next?'<br><b>Market model comparison · '+num(old.n,0)+' matched 2026 forecasts</b> &nbsp; Direction '+num(old.direction_pct,2)+'% → '+num(next.direction_pct,2)+'%. Error '+num(old.mae_bps,2)+' → '+num(next.mae_bps,2)+' bp. The candidate is tracked separately.':''));
+}
+function choose(row){pick=row.dataset.code;render()}
+function plot(items,keys,dateKey,tone=false){
+const vals=items.flatMap(t=>keys.map(k=>t[k])).filter(v=>v!=null);
+if(!vals.length)return '<p class="call">No eligible observations yet</p>';
+const w=tone?450:610,h=tone?163:210,x0=tone?40:82;
+let lo=tone?-1:Math.min(...vals),hi=tone?1:Math.max(...vals);
+if(hi===lo){hi++;lo--}
+const px=i=>x0+i*(w-x0-13)/Math.max(items.length-1,1),py=v=>12+(hi-v)*(h-42)/(hi-lo);
+let s='<svg class="plot" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+(tone?'Tone by day':'Predicted and actual closing prices')+'">';
+for(let i=0;i<=4;i++){
+ const v=lo+(hi-lo)*i/4,y=py(v);
+ s+='<path d="M'+x0+' '+y+' H'+(w-10)+'" stroke="'+(v===0?'#98afa7':'#e2ebe8')+'"/><text x="'+(x0-8)+'" y="'+(y+4)+'" text-anchor="end">'+num(v,tone?1:undefined)+'</text>';
+}
+keys.forEach((k,j)=>{
+ let d='',points='',ok=false;const color=['#0d7568','#ac7026','#5754ac'][j];
+ items.forEach((t,i)=>{
+ if(t[k]==null){ok=false;return}
+ const x=px(i),y=py(t[k]);d+=(ok?'L':'M')+x+' '+y;ok=true;
+ points+='<circle cx="'+x+'" cy="'+y+'" r="'+(tone?3.6:3)+'" fill="'+color+'" fill-opacity="'+(tone?1:0.01)+'"><title>'+dt(t[dateKey])+' · '+esc(k.replaceAll('_',' '))+' '+num(t[k],tone?3:undefined)+'</title></circle>'
+ });
+ s+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+(tone?1.8:2.1)+'" '+(j===1?'stroke-dasharray="5 3"':'')+'/>'+points
+});
+for(const i of [0,Math.floor(items.length/2),items.length-1]){
+s+='<text y="'+(h-7)+'" x="'+px(i)+'" text-anchor="'+(i===0?'start':i===items.length-1?'end':'middle')+'">'+dt(items[i][dateKey]).slice(0,-5)+'</text>'
+}
+return s+'</svg>'}
+function detailsFor(r){
+const same=t=>t.code===r.code&&t.exchange===r.exchange;
+const line=(a,b)=>'<div class="flex data"><span>'+a+'</span><b>'+b+'</b></div>';
+show('chart',plot(db.test.filter(same),['actual_close','price_close','preopen_close'],'target_session'));
+show('tone',plot(db.daily.filter(same),['social_tone','news_tone'],'end',true));
+show('score',line('Pre-open MAE · '+r.currency,num(r.preopen_mae,2))+line('Close-time Ridge MAE',num(r.price_test_price_mae,2))+line('No-change MAE',num(r.price_test_baseline_price_mae,2))+line('Pre-open direction accuracy',r.preopen_direction==null?'—':num(r.preopen_direction,1)+'%')+line('Close-time direction accuracy',r.price_test_direction_pct==null?'—':num(r.price_test_direction_pct,1)+'%')+'<p class="meta">'+r.price_test_n+' price-only predictions · '+dt(r.price_test_start)+' – '+dt(r.price_test_end)+'</p>');
+if(r.auto_direction_pct!=null) el('score').innerHTML+='<div class="call">'+(r.code==='000270'?'Kia uses the peer model.':'Hyundai keeps the original model.')+' Direction on the same dates was '+num(r.prior_preopen_direction,1)+'% with the earlier model and '+num(r.auto_direction_pct,1)+'% with auto peers. The dates were previously inspected.</div>';
+show('outside',r.both_counts==null?'':'<b>Separate Mastodon sample</b> · '+r.both_counts+' matches with both repost and account follower counts. '+r.with_reposts+' had a recorded repost. Excluded from rankings, sentiment and training.');
+const level=Math.max(0,Math.min(100,100*(r.reference_close-r.support_20)/(r.resistance_20-r.support_20||1)));
+let expired=Date.now()>=Date.parse(r.target_close_utc);
+show('forecast','<h3>Next close · '+dt(r.target_session)+'</h3><p class="sub">'+esc(r.model)+' estimate · '+time((r.model.startsWith('Auto peers')&&r.peer_issued_utc)||r.new_issued_utc||r.research_issued||r.issued_utc)+'</p><div class="rule"></div>'+
+line('Original price-only estimate',num(r.price_close))+(r.research_close==null?'':line('Earlier research estimate',num(r.research_close)))+
+(r.new_preopen_close==null?'':line('Pre-open price model',num(r.new_preopen_close))+line('Sentiment at issue',signed(r.new_tone,3))+line('Pre-open + sentiment',num(r.new_adjusted_close)))+
+(r.peer_preopen_close==null?'':line('Auto peers · market only',num(r.peer_preopen_close))+line('Tone at peer forecast',signed(r.peer_tone,3))+line('Auto peers + sentiment',num(r.peer_adjusted_close))+'<p class="meta">'+(r.model.startsWith('Auto peers')?'Kia uses the peer model.':'Peer estimate for comparison only.')+' Issued '+time(r.peer_issued_utc)+'.</p>')+
+'<div class="mini"><i style="left:calc('+level+'% - 6px)"></i></div>'+line('Support '+num(r.support_20),'Resistance '+num(r.resistance_20))+'<p class="meta">The marker shows the last close within the 20-session range.</p>'+
+(r.regular_confirmed?'<div class="call">Regular close confirmed at '+num(r.reference_close)+'. Naver after-market close '+num(r.after_price)+'. '+(r.after_confirmed?'The alternate quote matches the after-market price.':'The alternate quote of '+num(r.alternate_close)+' still differs.')+'</div>':r.close_disagreement?'<div class="call">Closing prices differ. '+esc(r.price_source)+' '+num(r.reference_close)+' · alternate '+num(r.alternate_close)+'</div>':'')+
+'<div class="call"><b>Position · '+esc(expired?'Withheld':r.position)+'</b>'+esc(expired?'Target session has closed':r.reason.replaceAll(' | ','. '))+'.</div>');
+show('sources',db.coverage.filter(same).map(s=>'<tr><td>'+esc(s.source)+'<br><small>'+esc(s.status)+'</small></td><td>'+s.items+'</td><td>'+s.days+' / 10</td><td>'+signed(s.tone,3)+'</td><td>'+num(s.likes,0)+'</td><td>'+num(s.views,0)+'</td></tr>').join(''))
+}
+render();
+</script></body></html>
