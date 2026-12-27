@@ -7,6 +7,7 @@ from .config import ROOT
 FILES = [
     "START_HERE.md",
     "README.md",
+    "PIPELINE.md",
     "VALIDATION.md",
     "output/pdf/Market-Lens-results.pdf",
     "output/pdf/Market-Lens-Validation_Detailed.pdf",
